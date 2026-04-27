@@ -11,6 +11,7 @@ app.use((req, res) => {
       "User-Agent":
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
     },
+    timeout: 15000
   };
 
   request(options)
@@ -18,6 +19,10 @@ app.use((req, res) => {
       delete response.headers["x-frame-options"];
       delete response.headers["content-security-policy"];
       delete response.headers["frame-ancestors"];
+    })
+    .on("error", (err) => {
+      console.error("Proxy error:", err);
+      res.status(504).send("El servidor de destino no responde");
     })
     .pipe(res);
 });
